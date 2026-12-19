@@ -3,37 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101018">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="Gran rifa de un equipo de música. Consulta los números, la cuenta atrás y el resultado oficial.">
 <title>Gran Rifa · Equipo de música</title>
 <style>
-:root{--bg:#101018;--panel:#191923;--gold:#ffc857;--orange:#ff7138;--muted:#aaa9b5;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#38251c 0,#17131a 38%,var(--bg) 72%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-.wrap{width:min(1120px,92%);margin:auto;padding:34px 0 54px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.16em;font-size:13px;color:var(--gold)}.live{border:1px solid #ffffff24;border-radius:99px;padding:8px 13px;color:#d7d5de;font-size:12px}
-.hero{text-align:center;padding:52px 0 28px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:15px 0 14px;font-weight:950;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.sub{color:#c6c3ce;font-size:clamp(15px,2vw,18px);margin:0 auto;max-width:620px;line-height:1.6}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.panel{background:linear-gradient(145deg,#22212c,#171720);border:1px solid #ffffff16;border-radius:24px;padding:22px;box-shadow:0 20px 60px #0005}
-.prize{min-height:370px;display:flex;flex-direction:column}.prize-photo{position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(135deg,#38251d,#1d1b26);flex:1;min-height:270px;display:grid;place-items:center;border:1px solid #ffffff18}.prize-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;padding:12px}.photo-placeholder{text-align:center;padding:28px;color:#f6dca8}.photo-placeholder .emoji{font-size:66px;display:block;margin-bottom:10px}.photo-placeholder strong{display:block;font-size:20px}.photo-placeholder small{display:block;color:#c8bba9;margin-top:8px}.prize-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:17px}.prize-caption h2{font-size:20px;margin:0}.tag{background:#ffc8571c;color:var(--gold);border:1px solid #ffc85755;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;white-space:nowrap}
-.timer-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:800;margin:3px 0 18px}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.timebox{background:#101018;border:1px solid #ffffff14;border-radius:15px;text-align:center;padding:18px 5px}.timebox b{display:block;font-size:clamp(28px,4vw,43px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.timebox span{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.deadline{color:#c5c1cd;font-size:13px;line-height:1.6;margin:17px 0 0}.winner{display:none;margin-top:19px;padding:18px;border-radius:16px;background:linear-gradient(120deg,#493018,#29202a);border:1px solid #ffc85780;text-align:center}.winner.show{display:block}.winner small{color:#f4d79c;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.winner strong{display:block;font-size:58px;color:var(--gold);line-height:1.1;margin:5px}.numbers-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 14px}.numbers-head h2{font-size:22px;margin:0}.numbers-head span{font-size:12px;color:var(--muted)}.numbers{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.num{aspect-ratio:1;border:1px solid #ffffff1c;background:#22212c;color:#f6f3fb;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px}.num:last-child{border-color:#ffc85766}.foot{text-align:center;color:#777582;font-size:12px;line-height:1.6;margin:28px auto 0;max-width:760px}
-@media(max-width:760px){.wrap{padding-top:22px}.hero{padding:40px 0 24px}.layout{grid-template-columns:1fr}.prize{min-height:340px}.numbers{gap:6px}.num{font-size:12px;border-radius:8px}.panel{padding:17px}.timebox{padding:14px 3px}}
+:root{color-scheme:dark;--bg:#090b16;--panel:#111629;--panel2:#171e35;--line:#ffffff16;--gold:#ffd166;--muted:#aab2c8;--green:#20d58a;--white:#f8faff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -15%,#34315f 0,transparent 48%),radial-gradient(circle at 0 50%,#122d3b66,transparent 34%),var(--bg)}
+.wrap{width:min(1120px,92%);margin:auto;padding:25px 0 45px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:950;letter-spacing:.16em}.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#171321;background:linear-gradient(135deg,#ffe7a1,var(--gold));font-size:19px}.status{border:1px solid #20d58a55;background:#20d58a12;color:#83f0c2;border-radius:99px;padding:8px 12px;font-size:11px;font-weight:850;letter-spacing:.1em}
+.hero{text-align:center;padding:54px 0 34px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:22px;height:1px;background:#ffd16688}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;letter-spacing:-.06em;margin:17px auto 14px;font-weight:1000;max-width:900px}.hero h1 span{background:linear-gradient(90deg,#fff0bd,#ffd166 55%,#ffad66);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:#bdc5d8;max-width:590px;margin:auto;line-height:1.65;font-size:clamp(14px,2vw,17px)}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(145deg,#171e35ed,#101629f2);border:1px solid var(--line);border-radius:25px;padding:20px;box-shadow:0 22px 65px #0005;min-width:0}.prize{display:flex;flex-direction:column}.panel-kicker{color:#9da9c3;font-size:10px;letter-spacing:.17em;text-transform:uppercase;font-weight:900;margin:0 0 14px}.prize-photo{position:relative;overflow:hidden;min-height:300px;flex:1;border-radius:18px;border:1px solid #ffffff18;background:radial-gradient(circle at 50% 40%,#33385b,#111629 72%);display:grid;place-items:center}.prize-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#080b17a8,transparent 40%)}.prize-photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;padding:12px}.photo-placeholder{position:relative;z-index:1;text-align:center;padding:25px;color:#f8dda0}.photo-placeholder .emoji{display:block;font-size:64px;margin-bottom:10px}.photo-placeholder strong{display:block;font-size:20px}.photo-placeholder small{display:block;color:#b8c0d4;margin-top:8px}.prize-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 2px 1px}.prize-caption h2{font-size:19px;margin:0}.tag{border:1px solid #ffd16655;background:#ffd16614;color:var(--gold);padding:7px 11px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.timer-panel{display:flex;flex-direction:column;justify-content:center}.timer-title{font-size:12px;color:#c0c8db;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 17px}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.timebox{background:#090e1d;border:1px solid #ffffff12;border-radius:15px;text-align:center;padding:17px 4px}.timebox b{display:block;font-size:clamp(27px,4vw,42px);font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:#fff}.timebox span{font-size:9px;color:#8995af;letter-spacing:.12em;text-transform:uppercase;font-weight:850}.deadline{color:#aeb8cf;font-size:12px;line-height:1.6;margin:16px 0 0}.winner{display:none;margin-top:17px;padding:18px;border-radius:17px;text-align:center;background:linear-gradient(135deg,#3a2d17,#1e2634);border:1px solid #ffd16688}.winner.show{display:block}.winner small{color:#ffdf91;text-transform:uppercase;letter-spacing:.17em;font-weight:900;font-size:10px}.winner strong{display:block;font-size:clamp(58px,9vw,78px);line-height:1.05;color:var(--gold);margin:5px;text-shadow:0 0 30px #ffd16644}.winner span{font-size:12px;color:#e6d7b4}
+.numbers-section{margin-top:22px}.numbers-panel{background:linear-gradient(145deg,#131a2d,#0f1424);border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:0 22px 65px #0004}.numbers-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}.numbers-head h2{font-size:21px;margin:0;letter-spacing:-.03em}.numbers-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{padding:8px 11px;border-radius:11px;background:#090e1d;border:1px solid #ffffff12;font-size:11px;color:#c4cce0}.stat b{color:white;margin-right:4px}.stat.sold b{color:var(--green)}.legend{display:flex;gap:15px;flex-wrap:wrap;margin:0 0 15px;color:#aeb8cf;font-size:10px}.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:3px;background:#303951;border:1px solid #59647e}.dot.green{background:var(--green);border-color:var(--green)}.numbers{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.num{aspect-ratio:1;border:1px solid #ffffff17;background:linear-gradient(145deg,#202a43,#151d32);color:#e9eefb;border-radius:11px;display:grid;place-items:center;font-weight:850;font-size:14px;transition:transform .15s,border-color .15s}.num.sold{background:linear-gradient(145deg,#137b58,#0c4d3b);border-color:#36e6a4;color:#eafff6;box-shadow:inset 0 0 0 1px #ffffff12}.num.winning{outline:2px solid var(--gold);outline-offset:2px}.foot{text-align:center;color:#77829c;font-size:11px;line-height:1.7;margin:22px auto 0;max-width:760px}
+@media(max-width:760px){.wrap{padding-top:18px}.hero{padding:42px 0 27px}.layout{grid-template-columns:1fr}.prize-photo{min-height:250px}.panel,.numbers-panel{padding:16px;border-radius:20px}.numbers{gap:6px}.num{font-size:12px;border-radius:8px}.numbers-head{align-items:flex-start;flex-direction:column}.stats{width:100%}.timebox{padding:14px 2px}.timer{gap:6px}}
+@media(max-width:370px){.numbers{gap:4px}.num{font-size:11px}.timebox b{font-size:25px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header class="top"><div class="brand">✦ GRAN RIFA</div><div class="live">SORTEO · 2026</div></header>
-<section class="hero"><div class="eyebrow">Una oportunidad · Un gran premio</div><h1>¡GANA UN <span>EQUIPO DE MÚSICA!</span></h1><p class="sub">Participa por este increíble premio. El sorteo se realizará al finalizar la cuenta atrás, el 31 de diciembre.</p></section>
+<header class="top"><div class="brand"><span class="brand-mark">✦</span> GRAN RIFA</div><div class="status">● SORTEO OFICIAL · 2026</div></header>
+<section class="hero"><div class="eyebrow">Una oportunidad · Un gran premio</div><h1>¡GANA UN <span>EQUIPO DE MÚSICA!</span></h1><p class="sub">La emoción está en marcha. Consulta los números disponibles, sigue la cuenta atrás y descubre aquí el número ganador.</p></section>
 <section class="layout">
-<article class="panel prize"><div class="prize-photo"><img id="prizeImage" src="equipo-musica.jpg" alt="Equipo de música que se sortea" onerror="this.style.display='none';document.getElementById('photoPlaceholder').style.display='block'"><div class="photo-placeholder" id="photoPlaceholder" style="display:none"><span class="emoji">🔊</span><strong>Equipo de música</strong><small>Sube tu foto como<br>equipo-musica.jpg</small></div></div><div class="prize-caption"><h2>El premio</h2><span class="tag">1 GANADOR</span></div></article>
-<article class="panel"><div class="timer-title">La cuenta atrás termina en</div><div class="timer" aria-live="polite"><div class="timebox"><b id="days">00</b><span>Días</span></div><div class="timebox"><b id="hours">00</b><span>Horas</span></div><div class="timebox"><b id="minutes">00</b><span>Minutos</span></div><div class="timebox"><b id="seconds">00</b><span>Segundos</span></div></div><p class="deadline" id="deadlineText">Cierre: 31 de diciembre de 2026 a las 10:00 a. m. (hora de Cuba).</p><div class="winner" id="winner"><small>Número ganador</small><strong id="winningNumber">—</strong><span>¡Gracias por participar!</span></div></article>
+<article class="panel prize"><p class="panel-kicker">✦ El premio de esta rifa</p><div class="prize-photo"><img id="prizeImage" src="equipo-musica.jpg" alt="Equipo de música que se sortea" onerror="this.style.display='none';document.getElementById('photoPlaceholder').style.display='block'"><div class="photo-placeholder" id="photoPlaceholder" style="display:none"><span class="emoji">🔊</span><strong>Equipo de música</strong><small>Sube tu foto como<br>equipo-musica.jpg</small></div></div><div class="prize-caption"><h2>Un premio espectacular</h2><span class="tag">1 GANADOR</span></div></article>
+<article class="panel timer-panel"><div class="timer-title">La cuenta atrás termina en</div><div class="timer" aria-live="polite"><div class="timebox"><b id="days">00</b><span>Días</span></div><div class="timebox"><b id="hours">00</b><span>Horas</span></div><div class="timebox"><b id="minutes">00</b><span>Minutos</span></div><div class="timebox"><b id="seconds">00</b><span>Segundos</span></div></div><p class="deadline" id="deadlineText">Cierre: 31 de diciembre de 2026 a las 10:00 a. m. (hora de Cuba).</p><div class="winner" id="winner"><small>Número ganador</small><strong id="winningNumber">—</strong><span>¡Gracias por participar!</span></div></article>
 </section>
-<section><div class="numbers-head"><h2>Los 100 números</h2><span>Del 1 al 100</span></div><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></section>
-<p class="foot">La página muestra la cuenta atrás y publica automáticamente un único número ganador al finalizar. El sorteo se ejecuta de forma automática mediante GitHub Actions; puede tardar unos minutos después de la hora de cierre en aparecer. Los números se muestran únicamente como referencia: la venta y el control de participaciones se realizan fuera de esta página.</p>
+<section class="numbers-section"><div class="numbers-panel"><div class="numbers-head"><div><h2>Elige tu número de la suerte</h2><p>Los números en verde ya fueron vendidos.</p></div><div class="stats"><span class="stat"><b id="availableCount">100</b> disponibles</span><span class="stat sold"><b id="soldCount">0</b> vendidos</span></div></div><div class="legend"><span><i class="dot"></i> No vendido</span><span><i class="dot green"></i> Vendido</span></div><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></div></section>
+<p class="foot">Esta página informa sobre la rifa y publica el resultado. La venta y el control de participaciones se realizan fuera de esta web. El sorteo automático puede tardar unos minutos después de la hora de cierre en publicar el ganador.</p>
 </main>
 <script>
 (function(){
  const grid=document.getElementById('numbers');
- for(let n=1;n<=100;n++){const el=document.createElement('div');el.className='num';el.textContent=String(n).padStart(2,'0');grid.appendChild(el);}
+ const tiles=new Map();
+ const pad=n=>String(n).padStart(2,'0');
+ for(let n=1;n<=100;n++){const el=document.createElement('div');el.className='num';el.textContent=pad(n);tiles.set(n,el);grid.appendChild(el);}
+ async function loadSold(){
+  try{
+   const response=await fetch('sold.json?t='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw new Error('No se pudo consultar la lista');
+   const data=await response.json();
+   const sold=Array.isArray(data.sold)?[...new Set(data.sold.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100))]:[];
+   tiles.forEach((el,n)=>el.classList.toggle('sold',sold.includes(n)));
+   document.getElementById('soldCount').textContent=sold.length;
+   document.getElementById('availableCount').textContent=100-sold.length;
+  }catch(error){console.warn('No se pudo actualizar el estado de los números:',error);}
+ }
  // 31-12-2026 a las 10:00 a. m. en Cuba (UTC-05:00).
  const target=Date.parse('2026-12-31T15:00:00Z');
- const pad=n=>String(n).padStart(2,'0');
  let checking=false;
  async function loadWinner(){
   if(checking)return;
@@ -42,10 +56,11 @@
    const response=await fetch('winner.json?t='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw new Error('No se pudo consultar el resultado');
    const data=await response.json();
-   if(data.status==='drawn' && Number.isInteger(data.winner) && data.winner>=1 && data.winner<=100){
+   if(data.status==='drawn'&&Number.isInteger(data.winner)&&data.winner>=1&&data.winner<=100){
     document.getElementById('winningNumber').textContent=pad(data.winner);
     document.getElementById('winner').classList.add('show');
-    document.getElementById('deadlineText').textContent='Sorteo realizado: '+new Date(data.drawn_at).toLocaleString('es-US',{dateStyle:'long',timeStyle:'short',timeZone:'America/Havana'})+' (hora de Miami).';
+    document.getElementById('deadlineText').textContent='Sorteo realizado: '+new Date(data.drawn_at).toLocaleString('es-US',{dateStyle:'long',timeStyle:'short',timeZone:'America/Havana'})+' (hora de Cuba).';
+    tiles.get(data.winner).classList.add('winning');
     return true;
    }
   }catch(error){console.warn('Resultado pendiente de publicación:',error);}
@@ -56,9 +71,8 @@
   let diff=target-Date.now();
   if(diff<=0){
    ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');
-   document.getElementById('deadlineText').textContent='La cuenta atrás terminó. Estamos esperando la publicación automática del número ganador…';
-   loadWinner();
-   return;
+   document.getElementById('deadlineText').textContent='La cuenta atrás terminó. Esperando la publicación automática del número ganador…';
+   loadWinner();return;
   }
   const days=Math.floor(diff/86400000);diff%=86400000;
   const hours=Math.floor(diff/3600000);diff%=3600000;
@@ -68,10 +82,10 @@
   document.getElementById('minutes').textContent=pad(minutes);
   document.getElementById('seconds').textContent=pad(seconds);
  }
- update();
+ update();loadSold();loadWinner();
  setInterval(update,1000);
+ setInterval(loadSold,30000);
  setInterval(()=>{if(Date.now()>=target)loadWinner();},20000);
- loadWinner();
 })();
 </script>
 </body>
