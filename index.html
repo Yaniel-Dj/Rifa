@@ -40,9 +40,9 @@
 <div class="admin-modal" id="adminModal" aria-hidden="true">
  <form class="admin-box" id="adminForm">
   <button class="admin-close" id="adminClose" type="button" aria-label="Cerrar">×</button>
-  <div class="admin-clock">◷</div><h2>Acceso administrador</h2><p>Entra para actualizar los números vendidos.</p>
+  <div class="admin-clock">◷</div><h2>Acceso administrador</h2><p>Entra para editar los números. GitHub verificará tu cuenta al publicarlos.</p>
   <label for="adminUser">Usuario</label><input id="adminUser" autocomplete="username" required>
-  <label for="adminPass">Contraseña</label><input id="adminPass" type="password" autocomplete="current-password" required>
+  
   <p class="admin-error" id="adminError" role="alert"></p>
   <button class="admin-submit" type="submit">Entrar</button>
  </form>
@@ -71,6 +71,7 @@
   adminActive=active;
   adminHint.classList.toggle('show',active);
   tiles.forEach(el=>el.classList.toggle('admin-enabled',active));
+  document.getElementById('publishSold').classList.toggle('show',active);
   document.getElementById('adminOpen').title=active?'Administrador conectado':'Acceso administrador';
  }
  document.getElementById('adminOpen').addEventListener('click',()=>{
@@ -82,10 +83,9 @@
  document.getElementById('adminForm').addEventListener('submit',e=>{
   e.preventDefault();
   const user=document.getElementById('adminUser').value.trim();
-  const pass=document.getElementById('adminPass').value;
-  if(user===ADMIN_USER&&pass===''){
+  if(user===ADMIN_USER){
    setAdminMode(true);adminModal.classList.remove('open');adminModal.setAttribute('aria-hidden','true');
-   document.getElementById('adminPass').value='';document.getElementById('adminError').textContent='';
+   document.getElementById('adminError').textContent='';
   }else{document.getElementById('adminError').textContent='Usuario o contraseña incorrectos.';}
  });
  const tiles=new Map();
