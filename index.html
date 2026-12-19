@@ -25,7 +25,7 @@
 <article class="panel"><div class="timer-title">La cuenta atrás termina en</div><div class="timer" aria-live="polite"><div class="timebox"><b id="days">00</b><span>Días</span></div><div class="timebox"><b id="hours">00</b><span>Horas</span></div><div class="timebox"><b id="minutes">00</b><span>Minutos</span></div><div class="timebox"><b id="seconds">00</b><span>Segundos</span></div></div><p class="deadline" id="deadlineText">Cierre: 31 de diciembre de 2026 a las 11:59 p. m. (hora de Miami).</p><div class="winner" id="winner"><small>Número ganador</small><strong id="winningNumber">—</strong><span>¡Gracias por participar!</span></div></article>
 </section>
 <section><div class="numbers-head"><h2>Los 100 números</h2><span>Del 1 al 100</span></div><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></section>
-<p class="foot">Esta página es una presentación visual estática. Los números no se reservan ni registran desde aquí. Para publicar un sorteo real con un resultado único y verificable para todos, hay que conectar un sistema de participaciones y un mecanismo de sorteo en servidor. La cuenta atrás usa la hora local del visitante.</p>
+<p class="foot">Esta página es una presentación visual estática. Los números no se reservan ni registran desde aquí. El número que se muestra al terminar esta cuenta atrás es demostrativo y fijo, no constituye un sorteo aleatorio oficial. Para un sorteo real y verificable hay que conectar las participaciones y el sorteo a un servidor. La cuenta atrás usa la hora local del visitante.</p>
 </main>
 <script>
 (function(){
@@ -39,7 +39,10 @@
   if(diff<=0){
    ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');
    document.getElementById('deadlineText').textContent='La cuenta atrás ha terminado.';
-   // Resultado provisional de demostración: requiere sorteo de servidor para ser oficial.
+   // Número fijo de demostración para que todos los visitantes vean el mismo resultado.
+   let seed=0;for(const ch of 'RIFA-EQUIPO-MUSICA-2026')seed=(seed*31+ch.charCodeAt(0))>>>0;
+   const number=(seed%100)+1;
+   document.getElementById('winningNumber').textContent=String(number).padStart(2,'0');
    document.getElementById('winner').classList.add('show');
    return;
   }
