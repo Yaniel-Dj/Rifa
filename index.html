@@ -62,7 +62,7 @@
  const adminHint=document.getElementById('adminHint');
  let adminActive=false;
  const ADMIN_USER='yaniel';
- const ADMIN_PASS='yanielaguilar1230';
+ const ADMIN_PASS='';
  const localSoldKey='yaniel_rifa_sold_admin';
  function getLocalSold(){try{const value=JSON.parse(localStorage.getItem(localSoldKey));return Array.isArray(value)?value: null;}catch(e){return null;}}
  function setAdminMode(active){
@@ -81,7 +81,7 @@
   e.preventDefault();
   const user=document.getElementById('adminUser').value.trim();
   const pass=document.getElementById('adminPass').value;
-  if(user===ADMIN_USER&&pass===ADMIN_PASS){
+  if(user===ADMIN_USER&&pass===''){
    setAdminMode(true);adminModal.classList.remove('open');adminModal.setAttribute('aria-hidden','true');
    document.getElementById('adminPass').value='';document.getElementById('adminError').textContent='';
   }else{document.getElementById('adminError').textContent='Usuario o contraseña incorrectos.';}
