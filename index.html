@@ -130,7 +130,7 @@ body:before{
   <button class="admin-close" id="adminClose" type="button" aria-label="Cerrar">×</button>
   <div class="admin-clock">◷</div><h2>Acceso administrador</h2><p>Entra para editar los números. GitHub verificará tu cuenta al publicarlos.</p>
   <label for="adminUser">Usuario</label><input id="adminUser" autocomplete="username" required>
-  
+  <label for="adminPass">Contraseña</label><input id="adminPass" type="password" autocomplete="current-password" required>
   <p class="admin-error" id="adminError" role="alert"></p>
   <button class="admin-submit" type="submit">Entrar</button>
  </form>
@@ -150,7 +150,7 @@ body:before{
  const adminHint=document.getElementById('adminHint');
  let adminActive=false;
  const ADMIN_USER='yaniel';
- const ADMIN_PASS='';
+ const ADMIN_PASS='yaniel1230';
  const localSoldKey='yaniel_rifa_sold_admin';
  let publishPending=false;
  let sharedSold=new Set();
@@ -171,9 +171,11 @@ body:before{
  document.getElementById('adminForm').addEventListener('submit',e=>{
   e.preventDefault();
   const user=document.getElementById('adminUser').value.trim();
-  if(user===ADMIN_USER){
+  const pass=document.getElementById('adminPass').value;
+  if(user===ADMIN_USER && pass===ADMIN_PASS){
    setAdminMode(true);adminModal.classList.remove('open');adminModal.setAttribute('aria-hidden','true');
    document.getElementById('adminError').textContent='';
+   document.getElementById('adminPass').value='';
   }else{document.getElementById('adminError').textContent='Usuario o contraseña incorrectos.';}
  });
  const tiles=new Map();
