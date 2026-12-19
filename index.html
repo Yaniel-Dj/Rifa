@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018">
+<title>Gran Rifa · Equipo de música</title>
+<style>
+:root{--bg:#101018;--panel:#191923;--gold:#ffc857;--orange:#ff7138;--muted:#aaa9b5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#38251c 0,#17131a 38%,var(--bg) 72%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1120px,92%);margin:auto;padding:34px 0 54px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.16em;font-size:13px;color:var(--gold)}.live{border:1px solid #ffffff24;border-radius:99px;padding:8px 13px;color:#d7d5de;font-size:12px}
+.hero{text-align:center;padding:52px 0 28px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;margin:15px 0 14px;font-weight:950;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.sub{color:#c6c3ce;font-size:clamp(15px,2vw,18px);margin:0 auto;max-width:620px;line-height:1.6}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.panel{background:linear-gradient(145deg,#22212c,#171720);border:1px solid #ffffff16;border-radius:24px;padding:22px;box-shadow:0 20px 60px #0005}
+.prize{min-height:370px;display:flex;flex-direction:column}.prize-photo{position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(135deg,#38251d,#1d1b26);flex:1;min-height:270px;display:grid;place-items:center;border:1px solid #ffffff18}.prize-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;padding:12px}.photo-placeholder{text-align:center;padding:28px;color:#f6dca8}.photo-placeholder .emoji{font-size:66px;display:block;margin-bottom:10px}.photo-placeholder strong{display:block;font-size:20px}.photo-placeholder small{display:block;color:#c8bba9;margin-top:8px}.prize-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:17px}.prize-caption h2{font-size:20px;margin:0}.tag{background:#ffc8571c;color:var(--gold);border:1px solid #ffc85755;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+.timer-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:800;margin:3px 0 18px}.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.timebox{background:#101018;border:1px solid #ffffff14;border-radius:15px;text-align:center;padding:18px 5px}.timebox b{display:block;font-size:clamp(28px,4vw,43px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.timebox span{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.deadline{color:#c5c1cd;font-size:13px;line-height:1.6;margin:17px 0 0}.winner{display:none;margin-top:19px;padding:18px;border-radius:16px;background:linear-gradient(120deg,#493018,#29202a);border:1px solid #ffc85780;text-align:center}.winner.show{display:block}.winner small{color:#f4d79c;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.winner strong{display:block;font-size:58px;color:var(--gold);line-height:1.1;margin:5px}.numbers-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:30px 0 14px}.numbers-head h2{font-size:22px;margin:0}.numbers-head span{font-size:12px;color:var(--muted)}.numbers{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}.num{aspect-ratio:1;border:1px solid #ffffff1c;background:#22212c;color:#f6f3fb;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px}.num:last-child{border-color:#ffc85766}.foot{text-align:center;color:#777582;font-size:12px;line-height:1.6;margin:28px auto 0;max-width:760px}
+@media(max-width:760px){.wrap{padding-top:22px}.hero{padding:40px 0 24px}.layout{grid-template-columns:1fr}.prize{min-height:340px}.numbers{gap:6px}.num{font-size:12px;border-radius:8px}.panel{padding:17px}.timebox{padding:14px 3px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand">✦ GRAN RIFA</div><div class="live">SORTEO · 2026</div></header>
+<section class="hero"><div class="eyebrow">Una oportunidad · Un gran premio</div><h1>¡GANA UN <span>EQUIPO DE MÚSICA!</span></h1><p class="sub">Participa por este increíble premio. El sorteo se realizará al finalizar la cuenta atrás, el 31 de diciembre.</p></section>
+<section class="layout">
+<article class="panel prize"><div class="prize-photo"><img id="prizeImage" src="assets/equipo-musica.jpg" alt="Equipo de música que se sortea" onerror="this.style.display='none';document.getElementById('photoPlaceholder').style.display='block'"><div class="photo-placeholder" id="photoPlaceholder" style="display:none"><span class="emoji">🔊</span><strong>Equipo de música</strong><small>Sube tu foto como<br>assets/equipo-musica.jpg</small></div></div><div class="prize-caption"><h2>El premio</h2><span class="tag">1 GANADOR</span></div></article>
+<article class="panel"><div class="timer-title">La cuenta atrás termina en</div><div class="timer" aria-live="polite"><div class="timebox"><b id="days">00</b><span>Días</span></div><div class="timebox"><b id="hours">00</b><span>Horas</span></div><div class="timebox"><b id="minutes">00</b><span>Minutos</span></div><div class="timebox"><b id="seconds">00</b><span>Segundos</span></div></div><p class="deadline" id="deadlineText">Cierre: 31 de diciembre de 2026 a las 11:59 p. m. (hora de Miami).</p><div class="winner" id="winner"><small>Número ganador</small><strong id="winningNumber">—</strong><span>¡Gracias por participar!</span></div></article>
+</section>
+<section><div class="numbers-head"><h2>Los 100 números</h2><span>Del 1 al 100</span></div><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></section>
+<p class="foot">Esta página es una presentación visual estática. Los números no se reservan ni registran desde aquí. Para publicar un sorteo real con un resultado único y verificable para todos, hay que conectar un sistema de participaciones y un mecanismo de sorteo en servidor. La cuenta atrás usa la hora local del visitante.</p>
+</main>
+<script>
+(function(){
+ const grid=document.getElementById('numbers');
+ for(let n=1;n<=100;n++){const el=document.createElement('div');el.className='num';el.textContent=String(n).padStart(2,'0');grid.appendChild(el);}
+ // 31-12-2026 23:59:59, Miami (UTC-05:00 en diciembre).
+ const target=new Date('2027-01-01T04:59:59Z').getTime();
+ const pad=n=>String(n).padStart(2,'0');
+ function update(){
+  let diff=target-Date.now();
+  if(diff<=0){
+   ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');
+   document.getElementById('deadlineText').textContent='La cuenta atrás ha terminado.';
+   // Resultado provisional de demostración: requiere sorteo de servidor para ser oficial.
+   document.getElementById('winner').classList.add('show');
+   return;
+  }
+  const days=Math.floor(diff/86400000);diff%=86400000;
+  const hours=Math.floor(diff/3600000);diff%=3600000;
+  const minutes=Math.floor(diff/60000);const seconds=Math.floor((diff%60000)/1000);
+  document.getElementById('days').textContent=pad(days);
+  document.getElementById('hours').textContent=pad(hours);
+  document.getElementById('minutes').textContent=pad(minutes);
+  document.getElementById('seconds').textContent=pad(seconds);
+ }
+ update();setInterval(update,1000);
+})();
+</script>
+</body>
+</html>
