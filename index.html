@@ -126,7 +126,7 @@
   const local=getLocalSold();
   const selected=new Set((local===null?[...sharedSold]:local).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100));
   const list=[...selected].sort((a,b)=>a-b).map(pad);
-  const body='Actualización solicitada desde la página de la rifa.\\n\\nNUMEROS: '+(list.length?list.join(','):'ninguno');
+  const body='Actualización solicitada desde la página de la rifa.\n\nNUMEROS: '+(list.length?list.join(','):'ninguno');
   const url='https://github.com/Yaniel-Dj/Rifa/issues/new?title='+encodeURIComponent('[RIFA] Actualizar números vendidos')+'&body='+encodeURIComponent(body);
   publishPending=true;
   try{localStorage.removeItem(localSoldKey);}catch(e){}
