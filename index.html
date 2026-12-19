@@ -25,25 +25,39 @@
 <article class="panel"><div class="timer-title">La cuenta atrás termina en</div><div class="timer" aria-live="polite"><div class="timebox"><b id="days">00</b><span>Días</span></div><div class="timebox"><b id="hours">00</b><span>Horas</span></div><div class="timebox"><b id="minutes">00</b><span>Minutos</span></div><div class="timebox"><b id="seconds">00</b><span>Segundos</span></div></div><p class="deadline" id="deadlineText">Cierre: 31 de diciembre de 2026 a las 11:59 p. m. (hora de Miami).</p><div class="winner" id="winner"><small>Número ganador</small><strong id="winningNumber">—</strong><span>¡Gracias por participar!</span></div></article>
 </section>
 <section><div class="numbers-head"><h2>Los 100 números</h2><span>Del 1 al 100</span></div><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></section>
-<p class="foot">Esta página es una presentación visual estática. Los números no se reservan ni registran desde aquí. El número que se muestra al terminar esta cuenta atrás es demostrativo y fijo, no constituye un sorteo aleatorio oficial. Para un sorteo real y verificable hay que conectar las participaciones y el sorteo a un servidor. La cuenta atrás usa la hora local del visitante.</p>
+<p class="foot">La página muestra la cuenta atrás y publica automáticamente un único número ganador al finalizar. El sorteo se ejecuta de forma automática mediante GitHub Actions; puede tardar unos minutos después de la hora de cierre en aparecer. Los números se muestran únicamente como referencia: la venta y el control de participaciones se realizan fuera de esta página.</p>
 </main>
 <script>
 (function(){
  const grid=document.getElementById('numbers');
  for(let n=1;n<=100;n++){const el=document.createElement('div');el.className='num';el.textContent=String(n).padStart(2,'0');grid.appendChild(el);}
- // 31-12-2026 23:59:59, Miami (UTC-05:00 en diciembre).
- const target=new Date('2027-01-01T04:59:59Z').getTime();
+ // Medianoche al terminar el 31-12-2026 en Miami (UTC-05:00).
+ const target=Date.parse('2027-01-01T05:00:00Z');
  const pad=n=>String(n).padStart(2,'0');
+ let checking=false;
+ async function loadWinner(){
+  if(checking)return;
+  checking=true;
+  try{
+   const response=await fetch('winner.json?t='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw new Error('No se pudo consultar el resultado');
+   const data=await response.json();
+   if(data.status==='drawn' && Number.isInteger(data.winner) && data.winner>=1 && data.winner<=100){
+    document.getElementById('winningNumber').textContent=pad(data.winner);
+    document.getElementById('winner').classList.add('show');
+    document.getElementById('deadlineText').textContent='Sorteo realizado: '+new Date(data.drawn_at).toLocaleString('es-US',{dateStyle:'long',timeStyle:'short',timeZone:'America/New_York'})+' (hora de Miami).';
+    return true;
+   }
+  }catch(error){console.warn('Resultado pendiente de publicación:',error);}
+  finally{checking=false;}
+  return false;
+ }
  function update(){
   let diff=target-Date.now();
   if(diff<=0){
    ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');
-   document.getElementById('deadlineText').textContent='La cuenta atrás ha terminado.';
-   // Número fijo de demostración para que todos los visitantes vean el mismo resultado.
-   let seed=0;for(const ch of 'RIFA-EQUIPO-MUSICA-2026')seed=(seed*31+ch.charCodeAt(0))>>>0;
-   const number=(seed%100)+1;
-   document.getElementById('winningNumber').textContent=String(number).padStart(2,'0');
-   document.getElementById('winner').classList.add('show');
+   document.getElementById('deadlineText').textContent='La cuenta atrás terminó. Estamos esperando la publicación automática del número ganador…';
+   loadWinner();
    return;
   }
   const days=Math.floor(diff/86400000);diff%=86400000;
@@ -54,7 +68,10 @@
   document.getElementById('minutes').textContent=pad(minutes);
   document.getElementById('seconds').textContent=pad(seconds);
  }
- update();setInterval(update,1000);
+ update();
+ setInterval(update,1000);
+ setInterval(()=>{if(Date.now()>=target)loadWinner();},20000);
+ loadWinner();
 })();
 </script>
 </body>
