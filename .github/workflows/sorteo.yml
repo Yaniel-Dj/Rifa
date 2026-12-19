@@ -1,0 +1,74 @@
+name: Publicar número ganador
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sorteo-rifa
+  cancel-in-progress: false
+
+jobs:
+  publicar-ganador:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Generar y guardar ganador una sola vez
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('fs');
+          const crypto = require('crypto');
+          const target = Date.parse('2027-01-01T05:00:00Z');
+          const now = Date.now();
+
+          if (now < target) {
+            console.log('Todavía no ha llegado la hora del sorteo. No se genera ningún número.');
+            process.exit(0);
+          }
+
+          const file = 'winner.json';
+          let current = { status: 'pending' };
+          if (fs.existsSync(file)) {
+            try { current = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) {}
+          }
+          if (current.status === 'drawn' && Number.isInteger(current.winner)) {
+            console.log('El ganador ya está publicado. No se vuelve a sortear.');
+            process.exit(0);
+          }
+
+          const winner = crypto.randomInt(1, 101);
+          const result = {
+            status: 'drawn',
+            winner,
+            drawn_at: new Date().toISOString(),
+            deadline: '2027-01-01T05:00:00.000Z',
+            method: 'Node.js crypto.randomInt(1, 101)'
+          };
+          fs.writeFileSync(file, JSON.stringify(result, null, 2) + '\n');
+          console.log('Número ganador generado y guardado:', String(winner).padStart(2, '0'));
+          NODE
+
+      - name: Publicar resultado en el repositorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- winner.json; then
+            echo "No hay un resultado nuevo que publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add winner.json
+          git commit -m "Publicar número ganador de la rifa"
+          git push origin HEAD:main
