@@ -94,7 +94,7 @@
   const el=document.createElement('div');el.className='num';el.textContent=pad(n);
   el.addEventListener('click',()=>{
    if(!adminActive)return;
-   const current=getLocalSold()||[];
+   const current=getLocalSold()||[...sharedSold];
    const next=current.includes(n)?current.filter(x=>x!==n):[...current,n].sort((a,b)=>a-b);
    try{localStorage.setItem(localSoldKey,JSON.stringify(next));}catch(e){alert('No se pudo guardar el cambio en este dispositivo.');return;}
    loadSold();
