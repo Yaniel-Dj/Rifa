@@ -28,7 +28,7 @@
 @keyframes winnerReveal{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 .confetti{position:fixed;top:-14px;width:8px;height:14px;z-index:20;pointer-events:none;border-radius:2px;animation:confettiFall 3.6s ease-in forwards}
 @keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:0}}
-.top-actions{display:flex;align-items:center;gap:10px}.clock-admin{width:39px;height:39px;border-radius:50%;border:1px solid #ffd16666;background:#ffd16616;color:var(--gold);font-size:25px;cursor:pointer;display:grid;place-items:center;transition:.2s}.clock-admin:hover{background:#ffd16630;transform:rotate(-12deg)}.admin-modal{display:none;position:fixed;inset:0;z-index:50;background:#050712df;backdrop-filter:blur(8px);padding:20px;place-items:center}.admin-modal.open{display:grid}.admin-box{position:relative;width:min(390px,100%);padding:28px;border-radius:22px;background:linear-gradient(145deg,#1a2340,#101629);border:1px solid #ffd16666;box-shadow:0 25px 90px #000a}.admin-box h2{margin:8px 0;font-size:23px}.admin-box>p{color:#aeb8cf;font-size:13px;line-height:1.5}.admin-clock{font-size:34px;color:var(--gold)}.admin-box label{display:block;margin:15px 0 6px;color:#dbe2f2;font-size:12px;font-weight:800}.admin-box input{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff25;background:#090e1d;color:white;font:inherit;outline:none}.admin-box input:focus{border-color:var(--gold)}.admin-submit{width:100%;margin-top:12px;padding:13px;border:0;border-radius:11px;background:linear-gradient(90deg,#ffe7a1,#ffd166);color:#171321;font-weight:950;font-size:14px;cursor:pointer}.admin-close{position:absolute;right:15px;top:10px;border:0;background:none;color:#c8d0e2;font-size:27px;cursor:pointer}.admin-error{min-height:18px;color:#ff9292!important;margin:8px 0 0!important}.num.admin-enabled{cursor:pointer}.num.admin-enabled:hover{transform:translateY(-2px);border-color:var(--gold)}.admin-hint{display:none;margin:0 0 13px;padding:10px 12px;border:1px solid #ffd16655;border-radius:10px;background:#ffd16612;color:#ffe4a0;font-size:12px}.admin-hint.show{display:block}.num{cursor:default}
+.top-actions{display:flex;align-items:center;gap:10px}.clock-admin{width:39px;height:39px;border-radius:50%;border:1px solid #ffd16666;background:#ffd16616;color:var(--gold);font-size:25px;cursor:pointer;display:grid;place-items:center;transition:.2s}.clock-admin:hover{background:#ffd16630;transform:rotate(-12deg)}.admin-modal{display:none;position:fixed;inset:0;z-index:50;background:#050712df;backdrop-filter:blur(8px);padding:20px;place-items:center}.admin-modal.open{display:grid}.admin-box{position:relative;width:min(390px,100%);padding:28px;border-radius:22px;background:linear-gradient(145deg,#1a2340,#101629);border:1px solid #ffd16666;box-shadow:0 25px 90px #000a}.admin-box h2{margin:8px 0;font-size:23px}.admin-box>p{color:#aeb8cf;font-size:13px;line-height:1.5}.admin-clock{font-size:34px;color:var(--gold)}.admin-box label{display:block;margin:15px 0 6px;color:#dbe2f2;font-size:12px;font-weight:800}.admin-box input{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff25;background:#090e1d;color:white;font:inherit;outline:none}.admin-box input:focus{border-color:var(--gold)}.admin-submit{width:100%;margin-top:12px;padding:13px;border:0;border-radius:11px;background:linear-gradient(90deg,#ffe7a1,#ffd166);color:#171321;font-weight:950;font-size:14px;cursor:pointer}.admin-close{position:absolute;right:15px;top:10px;border:0;background:none;color:#c8d0e2;font-size:27px;cursor:pointer}.admin-error{min-height:18px;color:#ff9292!important;margin:8px 0 0!important}.num.admin-enabled{cursor:pointer}.num.admin-enabled:hover{transform:translateY(-2px);border-color:var(--gold)}.admin-hint{display:none;margin:0 0 13px;padding:10px 12px;border:1px solid #ffd16655;border-radius:10px;background:#ffd16612;color:#ffe4a0;font-size:12px}.admin-hint.show{display:block}.num{cursor:default}.admin-publish{display:none;width:100%;margin-top:12px;padding:12px;border:1px solid #20d58a66;border-radius:11px;background:#20d58a18;color:#a5f3c5;font-weight:900;font-size:13px;cursor:pointer}.admin-publish.show{display:block}.admin-publish:disabled{opacity:.55;cursor:wait}
 .foot{text-align:center;color:#77829c;font-size:11px;line-height:1.7;margin:22px auto 0;max-width:760px}
 @media(max-width:760px){.wrap{padding-top:18px}.hero{padding:42px 0 27px}.layout{grid-template-columns:1fr}.prize-photo{min-height:250px}.panel,.numbers-panel{padding:16px;border-radius:20px}.numbers{gap:6px}.num{font-size:12px;border-radius:8px}.numbers-head{align-items:flex-start;flex-direction:column}.stats{width:100%}.timebox{padding:14px 2px}.timer{gap:6px}}
 @media(max-width:370px){.numbers{gap:4px}.num{font-size:11px}.timebox b{font-size:25px}}
@@ -52,7 +52,7 @@
 <article class="panel prize"><p class="panel-kicker">✦ El premio de esta rifa</p><div class="prize-photo"><img id="prizeImage" src="equipo-musica.jpeg" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='equipo-musica.jpg';}else{this.style.display='none';document.getElementById('photoPlaceholder').style.display='block';}" alt="Equipo de música que se sortea"><div class="photo-placeholder" id="photoPlaceholder" style="display:none"><span class="emoji">🔊</span><strong>Equipo de música</strong><small>Sube tu foto como<br>equipo-musica.jpg</small></div></div><div class="prize-caption"><h2>Un premio espectacular</h2><span class="tag">1 GANADOR</span></div></article>
 <article class="panel timer-panel"><div class="timer-title">La cuenta atrás termina en</div><div class="timer" aria-live="polite"><div class="timebox"><b id="days">00</b><span>Días</span></div><div class="timebox"><b id="hours">00</b><span>Horas</span></div><div class="timebox"><b id="minutes">00</b><span>Minutos</span></div><div class="timebox"><b id="seconds">00</b><span>Segundos</span></div></div><p class="deadline" id="deadlineText">Cierre: 31 de diciembre de 2026 a las 10:00 a. m. (hora de Cuba).</p><div class="winner" id="winner"><small>Número ganador</small><strong id="winningNumber">—</strong><span>¡Gracias por participar!</span></div></article>
 </section>
-<section class="numbers-section"><div class="numbers-panel"><div class="numbers-head"><div><h2>Elige tu número de la suerte</h2><p>Los números en verde ya fueron vendidos.</p></div><div class="stats"><span class="stat"><b id="availableCount">100</b> disponibles</span><span class="stat sold"><b id="soldCount">0</b> vendidos</span></div></div><div class="progress-wrap"><div class="progress-meta"><span>Progreso de números vendidos</span><strong id="progressLabel">0 de 100 · 0%</strong></div><div class="progress-track" role="progressbar" aria-label="Porcentaje de números vendidos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div></div><div class="legend"><span><i class="dot"></i> No vendido</span><span><i class="dot green"></i> Vendido</span></div><div class="admin-hint" id="adminHint">Modo administrador activo: toca un número para marcarlo vendido o quitarlo de vendido.</div><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></div></section>
+<section class="numbers-section"><div class="numbers-panel"><div class="numbers-head"><div><h2>Elige tu número de la suerte</h2><p>Los números en verde ya fueron vendidos.</p></div><div class="stats"><span class="stat"><b id="availableCount">100</b> disponibles</span><span class="stat sold"><b id="soldCount">0</b> vendidos</span></div></div><div class="progress-wrap"><div class="progress-meta"><span>Progreso de números vendidos</span><strong id="progressLabel">0 de 100 · 0%</strong></div><div class="progress-track" role="progressbar" aria-label="Porcentaje de números vendidos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div></div><div class="legend"><span><i class="dot"></i> No vendido</span><span><i class="dot green"></i> Vendido</span></div><div class="admin-hint" id="adminHint">Modo administrador activo: toca un número para marcarlo vendido o quitarlo de vendido.</div><button class="admin-publish" id="publishSold" type="button">Publicar cambios para todos</button><div class="numbers" id="numbers" aria-label="Números del 1 al 100"></div></div></section>
 <div class="share-row"><a class="share-btn" id="shareButton" href="https://wa.me/" target="_blank" rel="noopener">☘ Compartir rifa por WhatsApp</a></div><p class="foot">Esta página informa sobre la rifa y publica el resultado. La venta y el control de participaciones se realizan fuera de esta web. El sorteo automático puede tardar unos minutos después de la hora de cierre en publicar el ganador.</p>
 </main>
 <script>
@@ -64,6 +64,8 @@
  const ADMIN_USER='yaniel';
  const ADMIN_PASS='';
  const localSoldKey='yaniel_rifa_sold_admin';
+ let publishPending=false;
+ let sharedSold=new Set();
  function getLocalSold(){try{const value=JSON.parse(localStorage.getItem(localSoldKey));return Array.isArray(value)?value: null;}catch(e){return null;}}
  function setAdminMode(active){
   adminActive=active;
@@ -100,10 +102,12 @@
   tiles.set(n,el);grid.appendChild(el);
  }
  async function loadSold(){
+  if(publishPending)return;
   try{
    const response=await fetch('sold.json?t='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw new Error('No se pudo consultar la lista');
    const data=await response.json();
+   sharedSold=new Set(Array.isArray(data.sold)?data.sold.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100):[]);
    const savedLocally=getLocalSold();
    const sourceSold=savedLocally===null?data.sold:savedLocally;
    const sold=Array.isArray(sourceSold)?[...new Set(sourceSold.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100))]:[];
@@ -116,6 +120,23 @@
    document.getElementById('progressTrack').setAttribute('aria-valuenow',String(percent));
   }catch(error){console.warn('No se pudo actualizar el estado de los números:',error);}
  }
+
+ document.getElementById('publishSold').addEventListener('click',()=>{
+  if(!adminActive){alert('Activa primero el modo administrador.');return;}
+  const local=getLocalSold();
+  const selected=new Set((local===null?[...sharedSold]:local).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=100));
+  const list=[...selected].sort((a,b)=>a-b).map(pad);
+  const body='Actualización solicitada desde la página de la rifa.\\n\\nNUMEROS: '+(list.length?list.join(','):'ninguno');
+  const url='https://github.com/Yaniel-Dj/Rifa/issues/new?title='+encodeURIComponent('[RIFA] Actualizar números vendidos')+'&body='+encodeURIComponent(body);
+  publishPending=true;
+  try{localStorage.removeItem(localSoldKey);}catch(e){}
+  const button=document.getElementById('publishSold');
+  button.disabled=true;
+  button.textContent='Esperando confirmación en GitHub…';
+  window.open(url,'_blank','noopener');
+  adminHint.textContent='GitHub se abrió en otra pestaña. Inicia sesión con Yaniel-Dj y pulsa “Submit new issue”. Después de que Actions termine, recarga esta página para ver los números verdes para todos.';
+ });
+
  // Sorteo oficial: 31-12-2026 a las 10:00 a. m. en Cuba (UTC-05:00).
  const target=Date.parse('2026-12-31T15:00:00Z');
  let checking=false;
