@@ -22,7 +22,7 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue;
-            const match = issue.body?.match(/^NUMEROS:\s*(.*)$/im);
+            // Aceptar saltos de línea reales y los que llegan escapados como texto literal.\n            const normalizedBody = (issue.body || '').replace(/\\\\n/g, '\n');\n            const match = normalizedBody.match(/^NUMEROS:\\s*(.*)$/im);
             if (!match) {
               await github.rest.issues.createComment({
                 ...context.repo,
